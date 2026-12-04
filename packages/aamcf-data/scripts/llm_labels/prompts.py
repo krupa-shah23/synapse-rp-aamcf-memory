@@ -39,13 +39,15 @@ Candidate answers:
 FUTURE_REUSE = """You label one turn of a conversation.
 """ + _PRINCIPLE + """
 
-Label 1 if the current turn gives something a later conversation might need, even if nobody has asked yet: a plan, appointment, deadline, goal, upcoming event, or a durable fact.
-Label 0 if it only reacts to the previous turn, or contains nothing that could matter later. A turn that answers a question still gets label 1 if the answer gives a fact, plan or event.
+Label 1 if the current turn states a durable fact about a person (hobby, preference, habit, job, relationship, past event) or gives a plan, appointment, deadline, goal or upcoming event that a later conversation might need. A durable fact always counts, even if the turn also reacts to the previous turn.
+Label 0 only if the turn contains no such fact or plan: greetings, thanks, reactions, general opinions, recommendations of films or products, and generic statements about the world.
 
 Examples:
 "My driving test is on the 14th." -> {{"label": 1, "reason": "upcoming appointment"}}
 "Haha, yes, that sounds fun!" -> {{"label": 0, "reason": "only reacts to previous turn"}}
 "Earlier turn: 'Where do you work?' Current turn: 'At a hospital in Pune.'" -> {{"label": 1, "reason": "answer states where the speaker works"}}
+"I really enjoy painting on weekends." -> {{"label": 1, "reason": "states a hobby"}}
+"You should watch that new drama, it's great." -> {{"label": 0, "reason": "a recommendation, not a fact about the speaker"}}
 
 """ + _TURN + """
 
@@ -54,12 +56,13 @@ Examples:
 TEACHER_ASSISTED = """You label one turn of a conversation.
 """ + _PRINCIPLE + """
 
-Label 1 if the current turn states a stable fact about a person that a memory system should save as a stand-alone fact: identity, job or study, place, relationships, pets, preferences, habits and routines, health routines, or a significant past event.
+Label 1 if the current turn states a stable fact about a person that a memory system should save as a stand-alone fact: identity, job or study, place, relationships, pets, hobbies, preferences, habits and routines, health routines, or a significant past event.
 Label 0 for greetings, thanks, reactions, questions with no fact, generic advice or explanations, and short-lived facts.
 Most turns are 0.
 
 Examples:
 "I take my blood pressure tablet every morning." -> {{"label": 1, "reason": "health routine of the speaker"}}
+"Dairy-free desserts are my favorite." -> {{"label": 1, "reason": "states a food preference"}}
 "I'm a bit sleepy right now." -> {{"label": 0, "reason": "short-lived state"}}
 
 """ + _TURN + """
