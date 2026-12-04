@@ -15,9 +15,19 @@ _TURN = """Earlier turns:
 Current turn:
 {speaker}: {text}"""
 
+_PRINCIPLE = """Judge only the current turn. Use earlier turns only to understand it.
+A fact must be about a person in the conversation. Generic information, advice, opinions and chit-chat never count."""
+
 SEMANTIC = """You label one turn of a conversation.
-Label 1 if the current turn states the same fact as any candidate answer, even in different words.
-Otherwise label 0. Sharing a few words is not enough. Use earlier turns only to understand the current turn.
+""" + _PRINCIPLE + """
+
+Label 1 only if the current turn states the same fact as a candidate answer, even in different words.
+Sharing words or the same topic is not enough.
+Label 0 if the turn only asks about or reacts to the fact.
+
+Example (candidate answer "Lives in Mumbai"):
+"I finally settled down in Bombay." -> {{"label": 1, "reason": "states where the speaker lives"}}
+"How do you like living in Mumbai?" -> {{"label": 0, "reason": "only asks about the fact"}}
 
 """ + _TURN + """
 
@@ -27,18 +37,30 @@ Candidate answers:
 """ + _OUTPUT
 
 FUTURE_REUSE = """You label one turn of a conversation.
-Label 1 if the current turn has a durable fact, plan, preference or event that a later conversation could need.
-Label 0 for greetings, thanks, acknowledgements, and pure replies to the previous turn.
-Judge only the current turn. Use earlier turns only to understand it.
+""" + _PRINCIPLE + """
+
+Label 1 if the current turn gives something a later conversation might need, even if nobody has asked yet: a plan, appointment, deadline, goal, upcoming event, or a durable fact.
+Label 0 if it only reacts to the previous turn, or contains nothing that could matter later. A turn that answers a question still gets label 1 if the answer gives a fact, plan or event.
+
+Examples:
+"My driving test is on the 14th." -> {{"label": 1, "reason": "upcoming appointment"}}
+"Haha, yes, that sounds fun!" -> {{"label": 0, "reason": "only reacts to previous turn"}}
+"Earlier turn: 'Where do you work?' Current turn: 'At a hospital in Pune.'" -> {{"label": 1, "reason": "answer states where the speaker works"}}
 
 """ + _TURN + """
 
 """ + _OUTPUT
 
 TEACHER_ASSISTED = """You label one turn of a conversation.
-Label 1 only if a memory system should store this turn as a stand-alone fact about the user (the speaker of the current turn).
+""" + _PRINCIPLE + """
+
+Label 1 if the current turn states a stable fact about a person that a memory system should save as a stand-alone fact: identity, job or study, place, relationships, pets, preferences, habits and routines, health routines, or a significant past event.
+Label 0 for greetings, thanks, reactions, questions with no fact, generic advice or explanations, and short-lived facts.
 Most turns are 0.
-Judge only the current turn. Use earlier turns only to understand it.
+
+Examples:
+"I take my blood pressure tablet every morning." -> {{"label": 1, "reason": "health routine of the speaker"}}
+"I'm a bit sleepy right now." -> {{"label": 0, "reason": "short-lived state"}}
 
 """ + _TURN + """
 
